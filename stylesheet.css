@@ -171,20 +171,11 @@ height: auto;
 overflow: hidden;
 }
 
-.paper_img_1 {
-width: 150px;
-height: 180px;
-overflow: hidden;
-}
 
 .paper_img img {
     width: 100%;
     height: auto;
 }
 
-.paper_img_1 img {
-    width: 90%;
-    height: 50%;
-}
 
 
