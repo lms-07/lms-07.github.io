@@ -85,12 +85,12 @@ p,
 
 a {
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px
+  font-size: 15px
 }
 
 strong {
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 heading {
@@ -108,7 +108,7 @@ subheading {
 
 papertitle {
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700
 }
 
@@ -178,4 +178,117 @@ overflow: hidden;
 }
 
 
+/* page edges: the header card supplies the top spacing */
+body {
+  margin: 0;
+}
 
+/* header card: name line + photo block on a soft sage-green card,
+   outer edges aligned with the section rules below (15px in from the column) */
+.hdr {
+  background: #F2F7F4;
+  border-radius: 20px;
+  margin: 14px 15px 6px;
+  padding: 6px 5px 14px;
+}
+
+/* bullet list with hanging indent (awards) */
+ul.bullets {
+  margin: 0;
+  padding-left: 26px;
+}
+
+ul.bullets li {
+  margin: 0;
+}
+
+/* publication links that are not available yet */
+.link-soon {
+  color: #9a9a9a;
+  cursor: default;
+}
+
+/* paper figures: enlarged preview on hover (mouse) and full view on click/tap */
+.paper_img img {
+  cursor: zoom-in;
+}
+
+.pub-hover-preview {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  padding: 8px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.pub-hover-preview.show {
+  opacity: 1;
+}
+
+.pub-hover-preview img {
+  display: block;
+  max-width: min(62vw, 860px);
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+}
+
+.pub-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: zoom-out;
+}
+
+.pub-lightbox.show {
+  display: flex;
+}
+
+.pub-lightbox img {
+  max-width: min(94vw, 1400px);
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Phones (<= 600px): stack two-column rows, no sideways scrolling ---------- */
+@media (max-width: 600px) {
+  td.profile-photo, td.profile-text,
+  td.pub-img, td.pub-text,
+  td.row-main, td.row-side {
+    display: block;
+    width: auto !important;
+  }
+
+  /* header: photo on top, text centred below */
+  td.profile-photo { padding: 10px 0 0 0 !important; }
+  .rounded-rectangle { width: 150px; margin: 0 auto; }
+  td.profile-text { padding: 12px 15px 0 15px !important; }
+  td.profile-text p { text-align: center !important; }
+
+  /* justified text leaves wide gaps on narrow screens */
+  td.text-block, td.pub-text { text-align: left !important; }
+
+  /* publications: figure above, text below */
+  td.pub-img { padding: 12px 15px 8px 15px !important; }
+  .paper_img { width: 100%; max-width: 320px; margin: 0 auto; }
+  td.pub-text { padding: 0 15px 22px 15px !important; }
+
+  /* internship / reviewer rows: dates move under the entry */
+  td.intern-side { padding: 2px 5px 8px 15px !important; }
+  td.svc-side { padding: 0 5px 6px 46px !important; }
+  td.svc-main { padding-left: 46px !important; text-indent: -26px; }
+
+  .scrollable { padding-right: 12px !important; }
+
+  .hdr { margin: 12px 15px 6px; }
+}
