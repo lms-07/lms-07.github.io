@@ -202,9 +202,8 @@ ul.bullets li {
   margin: 0;
 }
 
-/* publication links that are not available yet */
+/* publication links that are not available yet (plain text until a link is added) */
 .link-soon {
-  color: #9a9a9a;
   cursor: default;
 }
 
